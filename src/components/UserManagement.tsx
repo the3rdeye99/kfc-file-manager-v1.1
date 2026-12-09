@@ -4,9 +4,10 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { FiTrash2, FiArrowLeft, FiEdit2, FiX, FiLock, FiEye, FiEyeOff, FiUser, FiClock, FiUsers, FiShield } from 'react-icons/fi';
+import { FiTrash2, FiArrowLeft, FiEdit2, FiX, FiLock, FiEye, FiEyeOff, FiUser, FiClock, FiUsers, FiShield, FiKey } from 'react-icons/fi';
 import { deleteUser, updateUser, updateUserRole } from '@/app/actions/userActions';
 import FileAccessHistory from './FileAccessHistory';
+import ChangeOwnPasswordModal from './ChangeOwnPasswordModal';
 
 interface User {
   uid: string;
@@ -43,6 +44,7 @@ export default function UserManagement() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [activeTab, setActiveTab] = useState<'users' | 'history'>('users');
+  const [showChangeOwnPassword, setShowChangeOwnPassword] = useState(false);
 
   useEffect(() => { loadUsers(); }, []);
 
@@ -143,10 +145,17 @@ export default function UserManagement() {
         <button onClick={() => router.back()} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ms-neutral-90)', fontSize: 13, fontFamily: 'inherit', marginBottom: 16 }}>
           <FiArrowLeft size={15} /> Back
         </button>
-        <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--ms-neutral-160)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <FiUsers style={{ color: 'var(--ms-neutral-60)' }} /> User Management
-        </h1>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--ms-neutral-160)', display: 'flex', alignItems: 'center', gap: 10 }}>
+            <FiUsers style={{ color: 'var(--ms-neutral-60)' }} /> User Management
+          </h1>
+          <button onClick={() => setShowChangeOwnPassword(true)} style={msBtn('ghost')}>
+            <FiKey size={14} /> Change my password
+          </button>
+        </div>
       </div>
+
+      {showChangeOwnPassword && <ChangeOwnPasswordModal onClose={() => setShowChangeOwnPassword(false)} />}
 
       {/* Pivot tabs */}
       <div style={{ display: 'flex', borderBottom: '1px solid var(--ms-neutral-20)', marginBottom: 20, gap: 0 }}>

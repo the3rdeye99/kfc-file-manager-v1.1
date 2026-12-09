@@ -4,17 +4,15 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { FiUsers, FiLogOut, FiTrash2, FiUser, FiHome, FiChevronLeft, FiChevronRight, FiHardDrive, FiUserPlus, FiKey } from 'react-icons/fi';
+import { FiUsers, FiLogOut, FiTrash2, FiUser, FiHome, FiChevronLeft, FiChevronRight, FiHardDrive, FiUserPlus } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
 import { useSidebar } from './AppShell';
-import ChangeOwnPasswordModal from './ChangeOwnPasswordModal';
 
 export default function SideNavigation() {
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const { isCollapsed, setIsCollapsed } = useSidebar();
-  const [showChangePassword, setShowChangePassword] = useState(false);
 
   const toggleSidebar = () => {
     const newState = !isCollapsed;
@@ -148,36 +146,6 @@ export default function SideNavigation() {
           </div>
         )}
       </div>
-
-      {/* ── Change Password ── */}
-      <button
-        onClick={() => setShowChangePassword(true)}
-        title={isCollapsed ? 'Change password' : ''}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          padding: isCollapsed ? '10px 0' : '10px 14px',
-          justifyContent: isCollapsed ? 'center' : 'flex-start',
-          background: 'transparent',
-          border: 'none',
-          borderBottom: '1px solid var(--ms-neutral-20)',
-          cursor: 'pointer',
-          color: 'var(--ms-neutral-110)',
-          fontSize: 13,
-          fontFamily: 'inherit',
-          width: '100%',
-          flexShrink: 0,
-          transition: 'background var(--transition-fast)',
-        }}
-        onMouseEnter={e => (e.currentTarget.style.background = 'var(--ms-neutral-10)')}
-        onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-      >
-        <FiKey style={{ width: 18, height: 18, flexShrink: 0 }} />
-        {!isCollapsed && <span className="sidebar-expand-label">Change password</span>}
-      </button>
-
-      {showChangePassword && <ChangeOwnPasswordModal onClose={() => setShowChangePassword(false)} />}
 
       {/* ── Navigation Menu ── */}
       <nav style={{ flex: 1, padding: '8px 0', overflowY: 'auto', overflowX: 'hidden' }}>
