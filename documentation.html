@@ -6,200 +6,404 @@
     <title>KFC File Manager Documentation</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 1200px;
+            font-family: -apple-system, Segoe UI, Arial, sans-serif;
+            line-height: 1.65;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
-            color: #333;
+            padding: 20px 20px 80px;
+            color: #26292e;
+            background: #f7f8fa;
         }
-        h1, h2, h3 {
-            color: #2c3e50;
+        h1, h2, h3, h4 {
+            color: #1f2a3c;
         }
+        h1 { font-size: 28px; }
+        h2 { font-size: 20px; border-bottom: 2px solid #e4e7ec; padding-bottom: 8px; margin-top: 46px; }
+        h3 { font-size: 16px; margin-top: 26px; }
+        h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5a6472; margin: 18px 0 8px; }
         .toc {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 5px;
-            margin-bottom: 30px;
-        }
-        .toc ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        .toc li {
-            margin: 10px 0;
-        }
-        .toc a {
-            text-decoration: none;
-            color: #3498db;
-        }
-        .toc a:hover {
-            text-decoration: underline;
-        }
-        .feature {
             background: #fff;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e4e7ec;
+            box-shadow: 0 1px 3px rgba(0,0,0,.04);
+        }
+        .toc ol {
+            columns: 2;
+            column-gap: 32px;
+            padding-left: 20px;
+            margin: 0;
+        }
+        .toc li { margin: 6px 0; break-inside: avoid; }
+        .toc a { text-decoration: none; color: #0f62c9; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+        .card {
+            background: #fff;
+            padding: 20px 24px;
+            margin: 16px 0;
+            border-radius: 8px;
+            border: 1px solid #e4e7ec;
+            box-shadow: 0 1px 3px rgba(0,0,0,.04);
         }
         code {
-            background: #f1f1f1;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
+            background: #eef1f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Menlo, monospace;
+            font-size: 12.5px;
+            color: #1f2a3c;
         }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 13.5px; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e4e7ec; vertical-align: top; }
+        th { background: #f1f3f6; font-weight: 700; color: #3b4452; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+        tr:last-child td { border-bottom: none; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+        .b-admin { background: #ede6fd; color: #4f2dc8; }
+        .b-editor { background: #fdf2ea; color: #c9680c; }
+        .b-viewer { background: #e6f4e6; color: #1e7a34; }
+        .yes { color: #1e7a34; font-weight: 700; }
+        .no { color: #c23b3b; font-weight: 700; }
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #e3a008;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 14px 0;
+            font-size: 13.5px;
+        }
+        .warn {
+            background: #fdeceb;
+            border-left: 4px solid #d64545;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 14px 0;
+            font-size: 13.5px;
+        }
+        .steps { padding-left: 22px; }
+        .steps li { margin: 8px 0; }
+        footer { margin-top: 60px; padding: 20px; text-align: center; border-top: 1px solid #e4e7ec; color: #70798a; font-size: 13px; }
+        .top-link { display: inline-block; font-size: 12px; margin-top: 10px; }
     </style>
 </head>
 <body>
-    <h1>KFC File Manager Documentation</h1>
-    
+    <h1>KFC File Manager — User Guide</h1>
+    <p style="color:#5a6472; margin-top:-6px;">A complete, detailed guide to using the KFC File Manager: a secure, web-based document management system for storing, organizing and sharing case files, contracts, title documents and other records.</p>
+
     <div class="toc">
-        <h2>Table of Contents</h2>
-        <ul>
-            <li><a href="#introduction">1. Introduction</a></li>
-            <li><a href="#features">2. Features</a></li>
-            <li><a href="#user-roles">3. User Roles and Permissions</a></li>
-            <li><a href="#file-management">4. File Management</a></li>
-            <li><a href="#folder-management">5. Folder Management</a></li>
-            <li><a href="#security">6. Security Features</a></li>
-            <li><a href="#user-management">7. User Management</a></li>
-            <li><a href="#access-control">8. Access Control</a></li>
-            <li><a href="#audit-trail">9. Audit Trail</a></li>
-            <li><a href="#outro">10. Conclusion</a></li>
-        </ul>
+        <h2 style="margin-top:0; border-bottom:none; padding-bottom:0;">Table of Contents</h2>
+        <ol>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#roles">User Roles &amp; Permissions</a></li>
+            <li><a href="#signin">Signing In</a></li>
+            <li><a href="#tour">Interface Tour</a></li>
+            <li><a href="#browsing">Browsing &amp; Organizing Files</a></li>
+            <li><a href="#searching">Searching</a></li>
+            <li><a href="#folders">Creating Folders &amp; Categories</a></li>
+            <li><a href="#uploading">Uploading Files &amp; Folders</a></li>
+            <li><a href="#opening">Opening, Previewing &amp; Downloading</a></li>
+            <li><a href="#renaming">Renaming Items</a></li>
+            <li><a href="#deleting">Deleting Files &amp; Folders</a></li>
+            <li><a href="#locking">Locked Folders</a></li>
+            <li><a href="#dashboard">Storage Dashboard</a></li>
+            <li><a href="#users">User Management (Admin)</a></li>
+            <li><a href="#recyclebin">Recycle Bin (Admin)</a></li>
+            <li><a href="#history">File Access History</a></li>
+            <li><a href="#mobile">Using the App on Mobile</a></li>
+            <li><a href="#account">Your Account &amp; Session</a></li>
+            <li><a href="#tips">Tips, Troubleshooting &amp; Known Limitations</a></li>
+            <li><a href="#support">Getting Support</a></li>
+        </ol>
     </div>
 
     <section id="introduction">
         <h2>1. Introduction</h2>
-        <p>The KFC File Manager is a secure, web-based file management system designed specifically for KFC's internal document management needs. It provides a robust platform for storing, organizing, and managing files with advanced security features and user access controls.</p>
+        <div class="card">
+            <p>The KFC File Manager is a private, browser-based document repository built for managing legal and administrative records — contracts, case files, court filings, legal memos, briefs, title deeds, certificates of occupancy, invoices and client correspondence. Files are organized into folders, tagged with categories, and protected behind sign-in so only authorized staff can view or manage them.</p>
+            <p>This guide walks through every screen and action available in the app today, from the perspective of the three account types it supports: <strong>Administrator</strong>, <strong>Editor</strong> and <strong>Viewer</strong>.</p>
+        </div>
     </section>
 
-    <section id="features">
-        <h2>2. Features</h2>
-        <div class="feature">
-            <h3>2.1 Core Features</h3>
+    <section id="roles">
+        <h2>2. User Roles &amp; Permissions</h2>
+        <div class="card">
+            <p>Every account has one role, set by the administrator. The role controls which toolbar actions and pages are visible.</p>
+            <table>
+                <tr><th>Capability</th><th><span class="badge b-admin">Admin</span></th><th><span class="badge b-editor">Editor</span></th><th><span class="badge b-viewer">Viewer</span></th></tr>
+                <tr><td>Sign in, browse, search, preview files</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                <tr><td>Download files</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+                <tr><td>Create folders / upload files</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+                <tr><td>Use multi-select &amp; bulk delete</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+                <tr><td>Delete a <em>folder</em></td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+                <tr><td>Rename or delete an individual <em>file</em> (via the "⋮" menu)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes *</td></tr>
+                <tr><td>Open a folder marked "locked"</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+                <tr><td>Manage Users / Add User</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+                <tr><td>Recycle Bin</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+                <tr><td>File Access History</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+            </table>
+            <div class="note">
+                <strong>* Note on item-level actions:</strong> the per-row "⋮" menu's <strong>Rename</strong> and <strong>Delete</strong> options are currently available to any signed-in user, including Viewers — only the toolbar's bulk actions and folder deletion are restricted to Admins. If your organization needs Viewers to be strictly read-only on individual files too, flag this to whoever maintains the app (see <a href="#tips">Known Limitations</a>).
+            </div>
+            <h4>How roles are assigned</h4>
+            <p>The single account <code>admin@kayodefilani.com</code> is the designated super-administrator and always has full access. All other accounts are created by an administrator as either <strong>Viewer</strong> or <strong>Editor</strong> (see <a href="#users">User Management</a>). An administrator can change any non-admin account between Viewer and Editor at any time.</p>
+        </div>
+    </section>
+
+    <section id="signin">
+        <h2>3. Signing In</h2>
+        <div class="card">
+            <ol class="steps">
+                <li>Open the app's web address in your browser. If you are not already signed in, you are automatically sent to the <strong>Sign In</strong> page.</li>
+                <li>Enter the email address and password your administrator gave you.</li>
+                <li>Click <strong>Sign In</strong>. On success you land on the <strong>Files</strong> screen.</li>
+            </ol>
+            <div class="note">There is no self-service "Create account" or "Forgot password" link — accounts are created and passwords are reset only by an administrator (see <a href="#users">User Management</a>). Share any login issues with your administrator.</div>
+            <p>Behind the scenes, sign-in is handled by Firebase Authentication. A secure session cookie is then created for your browser, and every page request is checked by the app before it loads — if you are signed out, any page you try to open redirects you back to Sign In; if you are already signed in, trying to open the Sign In page redirects you back to the app.</p>
+        </div>
+    </section>
+
+    <section id="tour">
+        <h2>4. Interface Tour</h2>
+        <div class="card">
+            <h4>Sidebar (left)</h4>
             <ul>
-                <li>Secure file upload and storage</li>
-                <li>Folder organization and management</li>
-                <li>Role-based access control</li>
-                <li>File versioning and history tracking</li>
-                <li>Real-time file access monitoring</li>
-                <li>User activity logging</li>
-                <li>Secure file sharing</li>
-                <li>Trash bin functionality</li>
+                <li><strong>Files</strong> — the main file manager, available to everyone.</li>
+                <li><strong>Recycle Bin</strong> — admins only.</li>
+                <li><strong>Add User</strong> — admins only; creates a new account.</li>
+                <li><strong>Manage Users</strong> — admins only; edit, reset passwords, change roles, delete users, and view access history.</li>
+                <li>Your initials, display name and email appear at the top of the sidebar. Click the circular arrow button to collapse or expand the sidebar — your preference is remembered on that device.</li>
+                <li><strong>Sign out</strong> is at the bottom of the sidebar.</li>
+            </ul>
+            <h4>Files screen — top bar</h4>
+            <ul>
+                <li><strong>Breadcrumb</strong> (top-left) shows your current location (Home › Folder › Subfolder…). Click any segment to jump straight there.</li>
+                <li><strong>Search box</strong> (top-right) — see <a href="#searching">Searching</a>.</li>
+                <li><strong>Command bar</strong> below it holds, depending on your role: New folder / Upload, Select (multi-select), category filter, date filter, grid/list toggle, and Refresh.</li>
             </ul>
         </div>
     </section>
 
-    <section id="user-roles">
-        <h2>3. User Roles and Permissions</h2>
-        <div class="feature">
-            <h3>3.1 Available Roles</h3>
+    <section id="browsing">
+        <h2>5. Browsing &amp; Organizing Files</h2>
+        <div class="card">
+            <h4>Grid and list view</h4>
+            <p>Use the grid/list icons on the right of the command bar to switch between a tile view (icons with name, size and date underneath) and a compact table view (Name, Category, Modified, Size columns). Your choice applies only to the current session.</p>
+
+            <h4>Category filter</h4>
+            <p>Every file and folder can carry a category tag. Use the category dropdown in the command bar to show only items of one category, or "All categories" to see everything in the current folder.</p>
+            <p>The categories available for sub-folders and for uploaded files are:</p>
+            <table>
+                <tr><th>Category</th><th>Typical use</th></tr>
+                <tr><td>Contracts</td><td>Signed agreements</td></tr>
+                <tr><td>Certificate of Occupancy</td><td>Certificates of occupancy documents</td></tr>
+                <tr><td>Case Files</td><td>Litigation / matter files</td></tr>
+                <tr><td>Court Filings</td><td>Filed court documents</td></tr>
+                <tr><td>Legal Memos</td><td>Internal legal memoranda</td></tr>
+                <tr><td>Briefs</td><td>Legal briefs</td></tr>
+                <tr><td>Client Correspondence</td><td>Letters and emails with clients</td></tr>
+                <tr><td>Evidence Files</td><td>Supporting evidence</td></tr>
+                <tr><td>Scanned Documents</td><td>Scanned paper documents</td></tr>
+                <tr><td>Invoices &amp; Billing</td><td>Invoices and billing records</td></tr>
+            </table>
+            <p>Top-level (root) folders use a simpler, property-focused pair of categories instead: <strong>Includes C of O</strong> and <strong>Without C of O</strong> — used to separate property files that do or do not include a Certificate of Occupancy.</p>
+
+            <h4>Date filter</h4>
+            <p>Use the date filter to narrow the current view to items modified <strong>Today</strong>, the <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, <strong>This year</strong>, or a <strong>Custom range</strong> (pick a from/to date). It combines with the category filter.</p>
+
+            <h4>Pagination</h4>
+            <p>Folders with many items are split into pages of 20 at a time, with Previous/Next controls at the bottom of the list.</p>
+        </div>
+    </section>
+
+    <section id="searching">
+        <h2>6. Searching</h2>
+        <div class="card">
+            <p>Type into the search box at any time. Results appear in a dropdown beneath the box as you type:</p>
             <ul>
-                <li><strong>Admin:</strong> Full system access and management capabilities</li>
-                <li><strong>Editor:</strong> Can create, edit, and manage files and folders</li>
-                <strong>Viewer:</strong> Read-only access to files and folders</li>
+                <li><strong>Instant results</strong> — files and folders already loaded in your current folder are matched immediately by name or category.</li>
+                <li><strong>Deep search</strong> — a moment later, the app also crawls every folder in storage (shown by a small spinner) and adds matches from anywhere in the system, not just the folder you're in.</li>
+            </ul>
+            <p>Each result shows its icon, name (with the matching text highlighted), its parent folder, and its type/extension. Use <kbd>↑</kbd>/<kbd>↓</kbd> to move through results, <kbd>Enter</kbd> to open the highlighted one, and <kbd>Esc</kbd> to close the dropdown. Clicking a folder result takes you into that folder; clicking a file opens its preview.</p>
+        </div>
+    </section>
+
+    <section id="folders">
+        <h2>7. Creating Folders &amp; Categories <span class="badge b-admin">Admin only</span></h2>
+        <div class="card">
+            <ol class="steps">
+                <li>Navigate to where you want the new folder (or stay at the root).</li>
+                <li>Click <strong>New folder</strong> in the command bar.</li>
+                <li>Type a name. Only letters, numbers, spaces, hyphens and underscores are kept — other characters are stripped automatically.</li>
+                <li>Choose a category: at the root you choose between <strong>Includes C of O</strong> / <strong>Without C of O</strong>; inside another folder you choose from the full category list (Contracts, Case Files, Court Filings, etc.).</li>
+                <li>Confirm to create the folder. You're taken straight into the new folder.</li>
+            </ol>
+            <p>You can also create a sub-folder from inside a folder using the same "New folder" control, or rename/re-categorize existing folders afterward (see <a href="#renaming">Renaming</a>).</p>
+        </div>
+    </section>
+
+    <section id="uploading">
+        <h2>8. Uploading Files &amp; Folders <span class="badge b-admin">Admin only</span></h2>
+        <div class="card">
+            <div class="note">At the top (root) level, the app only accepts <strong>folders</strong> — not loose files — to keep every document organized under a named case/property folder. Open any folder first if you want to add individual files directly into it; the toolbar then shows a simple <strong>Upload</strong> button instead of "Upload folder".</div>
+            <h4>Ways to add files</h4>
+            <ul>
+                <li><strong>Select a folder</strong> — opens your device's folder picker (desktop browsers). All files inside, including sub-folders, are queued with their relative paths preserved.</li>
+                <li><strong>Drag and drop</strong> — drag a folder (or files, once inside a folder) straight onto the upload dialog.</li>
+                <li><strong>Folders from .zip</strong> — for phones and tablets, where picking a whole folder isn't supported by the browser: zip the folder on your device first, then choose one or more <code>.zip</code> files here. The app unpacks each zip in your browser and re-creates the same folder structure automatically. (Hidden junk files such as <code>.DS_Store</code>, <code>Thumbs.db</code> and <code>desktop.ini</code> are ignored automatically in every upload method.)</li>
+            </ul>
+            <h4>Steps</h4>
+            <ol class="steps">
+                <li>Click <strong>Upload</strong> (inside a folder) or <strong>Upload folder</strong> (at the root).</li>
+                <li>Add content using any of the three methods above — you can mix multiple folders/zips into one batch; remove any unwanted file from the list with the ✕ next to it.</li>
+                <li>Pick a <strong>Category</strong> to tag everything in this batch (optional — defaults to "None").</li>
+                <li>Click <strong>Upload</strong> to start. A progress bar shows percentage complete, current transfer speed, and estimated time remaining. Up to 4 files upload at once for speed.</li>
+                <li>You'll get a success toast when done, or a warning naming how many files failed (network issues are automatically retried a few times before failing).</li>
+            </ol>
+            <p>Every uploaded file is stamped with who uploaded it and when, and (new) folders automatically get a matching entry so categories and lock status can be tracked at the folder level too.</p>
+        </div>
+    </section>
+
+    <section id="opening">
+        <h2>9. Opening, Previewing &amp; Downloading</h2>
+        <div class="card">
+            <p>Click any file to open an in-app preview:</p>
+            <table>
+                <tr><th>File type</th><th>Preview</th></tr>
+                <tr><td>Images (jpg, png, gif, webp…)</td><td>Shown inline</td></tr>
+                <tr><td>PDF</td><td>Shown inline in an embedded viewer</td></tr>
+                <tr><td>Video (mp4, webm)</td><td>Plays inline</td></tr>
+                <tr><td>Everything else (Word, Excel, zip, audio, code files…)</td><td>Shows a file icon with a direct Open/Download link — the app does not render these types inline</td></tr>
+            </table>
+            <p>Opening a folder simply navigates into it. Every file or folder you open is recorded in the <a href="#history">access history</a> with your name and a timestamp.</p>
+            <h4>Copy Link</h4>
+            <p>From a file's "⋮" menu, <strong>Copy Link</strong> copies a direct download URL to your clipboard — handy for pasting into an email or chat. Treat this link like the file itself: anyone with the link can open the file without signing in, so only share it with people who should have access.</p>
+            <h4>Download</h4>
+            <p>The <strong>Download</strong> option (menu, preview window, and list hover) saves the file to your device. It is only available to Admins and Editors — Viewers can preview files on-screen but cannot download them.</p>
+        </div>
+    </section>
+
+    <section id="renaming">
+        <h2>10. Renaming Items</h2>
+        <div class="card">
+            <p>Open the "⋮" menu on a file or folder and choose <strong>Rename</strong>. Type the new name in the prompt and confirm. The new name is saved immediately and the list refreshes.</p>
+        </div>
+    </section>
+
+    <section id="deleting">
+        <h2>11. Deleting Files &amp; Folders</h2>
+        <div class="card">
+            <h4>Single item</h4>
+            <p>Open the "⋮" menu and choose <strong>Delete</strong>, then confirm the prompt. Deleting a <strong>folder</strong> is restricted to Admins; deleting a <strong>file</strong> works for any signed-in account via this menu today.</p>
+            <h4>Multiple items</h4>
+            <p>Admins can turn on <strong>Select</strong> in the command bar, tick the checkboxes on the items to remove, then click <strong>Delete (n)</strong> to remove them all after one confirmation.</p>
+            <div class="warn">
+                <strong>Deletion is immediate and permanent.</strong> Deleting a file or folder here removes it straight from storage right away — it is <em>not</em> automatically moved into the Recycle Bin. See <a href="#recyclebin">Recycle Bin</a> below for what that screen is currently used for. Double-check before confirming a delete, especially a folder delete, which removes its contents too.
+            </div>
+        </div>
+    </section>
+
+    <section id="locking">
+        <h2>12. Locked Folders</h2>
+        <div class="card">
+            <p>A folder can be flagged as <strong>locked</strong>. A locked folder shows a small padlock badge (visible to admins) and cannot be opened by a Viewer — they'll see "This folder is locked and cannot be accessed." Admins and Editors can still open a locked folder.</p>
+            <div class="note">There is currently no on-screen "lock / unlock" button for day-to-day use — the lock flag lives on the folder's stored metadata (set up when the folder structure is prepared) rather than being toggled from the Files screen. If you need a folder locked or unlocked, ask whoever administers the app's storage.</div>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <h2>13. Storage Dashboard</h2>
+        <div class="card">
+            <p>Gives a breakdown of everything stored in the system by file type — e.g. Images, PDF Documents, Word Documents, Spreadsheets, Videos, Archives — with a file count and total size for each category, plus an overall total. Use the refresh control to recompute it after large uploads or deletions.</p>
+        </div>
+    </section>
+
+    <section id="users">
+        <h2>14. User Management <span class="badge b-admin">Admin only</span></h2>
+        <div class="card">
+            <h4>Adding a user</h4>
+            <ol class="steps">
+                <li>In the sidebar, click <strong>Add User</strong>.</li>
+                <li>Fill in their email address, a display name, and a password.</li>
+                <li>Choose their role: <strong>Viewer</strong> (view and download-restricted) or <strong>Editor</strong> (view and download). New accounts cannot be created as Admin from this screen.</li>
+                <li>Click <strong>Create</strong>. The new account can now sign in immediately with the password you set.</li>
+            </ol>
+            <h4>Manage Users</h4>
+            <p>Lists every account with their name, email and role badge. For any non-admin user you can:</p>
+            <ul>
+                <li><strong>Edit</strong> — change their display name.</li>
+                <li><strong>Password</strong> — set a new password for them (minimum 6 characters). There is a show/hide toggle while typing it.</li>
+                <li><strong>Role</strong> — switch them between Viewer and Editor.</li>
+                <li><strong>Delete</strong> — permanently remove the account (with a confirmation prompt). The built-in admin account cannot be edited or deleted from here.</li>
+            </ul>
+            <p>A second tab on this page, <strong>Access History</strong>, shows the same file-open log described below without leaving the Users screen.</p>
+        </div>
+    </section>
+
+    <section id="recyclebin">
+        <h2>15. Recycle Bin <span class="badge b-admin">Admin only</span></h2>
+        <div class="card">
+            <p>Lists items that have been placed in the trash, each with its name, type, who deleted it, when, and how many days remain before it is purged automatically (30 days after being trashed). Admins can select one or more entries and click delete to erase them from the bin immediately and permanently, or use Refresh to reload the list.</p>
+            <div class="note">As noted under <a href="#deleting">Deleting Files &amp; Folders</a>, deletions made from the main Files screen today bypass this bin and remove the file immediately — so this screen will typically appear empty unless items were trashed through another path. Treat anything shown here as already slated for permanent removal, not as a safety net for routine deletes.</div>
+        </div>
+    </section>
+
+    <section id="history">
+        <h2>16. File Access History <span class="badge b-admin">Admin only</span></h2>
+        <div class="card">
+            <p>A running, paginated log of every file and folder that has been opened in the app, recording the user's name/email and the exact time. Use this to audit who has viewed a given document, or what a particular user has been looking at. Reach it from <strong>Manage Users → Access History</strong>.</p>
+        </div>
+    </section>
+
+    <section id="mobile">
+        <h2>17. Using the App on Mobile</h2>
+        <div class="card">
+            <p>The layout adapts to narrow screens — the sidebar collapses to icons, and list rows stack extra detail (date, size) under the file name.</p>
+            <p>Mobile browsers generally cannot pick an entire folder to upload. To upload a folder from a phone or tablet: zip the folder first using your device's file manager, then in the Upload dialog use <strong>Folders from .zip</strong> and select the <code>.zip</code>. You can pick several zip files at once — each is unpacked back into a folder with its original name.</p>
+        </div>
+    </section>
+
+    <section id="account">
+        <h2>18. Your Account &amp; Session</h2>
+        <div class="card">
+            <ul>
+                <li>Your session lasts for your current browser session — closing the browser (not just the tab) signs you out; reopening it will send you back to Sign In.</li>
+                <li>Click <strong>Sign out</strong> in the sidebar at any time to end your session immediately on that device.</li>
+                <li>You cannot change your own password or display name from the app — ask an administrator to update it for you via <a href="#users">Manage Users</a>.</li>
             </ul>
         </div>
     </section>
 
-    <section id="file-management">
-        <h2>4. File Management</h2>
-        <div class="feature">
-            <h3>4.1 File Operations</h3>
+    <section id="tips">
+        <h2>19. Tips, Troubleshooting &amp; Known Limitations</h2>
+        <div class="card">
+            <h4>Troubleshooting</h4>
             <ul>
-                <li>Upload files with drag-and-drop support</li>
-                <li>Download files with secure links</li>
-                <li>Preview files (PDF, images, etc.)</li>
-                <li>Delete files (moves to trash bin)</li>
-                <li>Restore files from trash bin</li>
-                <li>Permanent file deletion</li>
+                <li><strong>"This folder is locked and cannot be accessed"</strong> — you're signed in as a Viewer trying to open a locked folder; ask an Admin or Editor to retrieve the file, or ask the administrator to unlock it.</li>
+                <li><strong>Upload stalls or a file fails</strong> — the app retries failed transfers automatically; if it still fails, check your connection and try again, or upload fewer/smaller files at once.</li>
+                <li><strong>Can't see Upload / New folder / Manage Users</strong> — these are Admin-only; sign in with an administrator account or ask one to perform the action.</li>
+                <li><strong>Download button missing</strong> — your account is a Viewer; Viewers can preview files but not download them.</li>
+            </ul>
+            <h4>Known limitations (current behavior to be aware of)</h4>
+            <ul>
+                <li>Deleting a file or folder is immediate and permanent — it does not currently pass through the Recycle Bin.</li>
+                <li>Renaming and deleting an individual file via the "⋮" menu is not currently restricted to Admins/Editors — any signed-in account can use it, even a Viewer. Only bulk delete and folder deletion are Admin-gated.</li>
+                <li>Locking/unlocking a folder has no on-screen toggle yet; it is only reflected in the UI (padlock icon, blocked entry for Viewers), not set from it.</li>
+                <li>A "Copy Link" URL is a direct, unauthenticated download link — guard it the same way you'd guard the file itself.</li>
             </ul>
         </div>
     </section>
 
-    <section id="folder-management">
-        <h2>5. Folder Management</h2>
-        <div class="feature">
-            <h3>5.1 Folder Operations</h3>
-            <ul>
-                <li>Create and organize folders</li>
-                <li>Lock/unlock folders (admin and editor only)</li>
-                <li>View folder contents</li>
-                <li>Delete folders (with content)</li>
-                <li>Navigate through folder hierarchy</li>
-            </ul>
+    <section id="support">
+        <h2>20. Getting Support</h2>
+        <div class="card">
+            <p>For access issues, password resets, locked folders, or anything this guide doesn't cover, contact your system administrator.</p>
         </div>
     </section>
 
-    <section id="security">
-        <h2>6. Security Features</h2>
-        <div class="feature">
-            <h3>6.1 Security Measures</h3>
-            <ul>
-                <li>Firebase Authentication integration</li>
-                <li>Role-based access control</li>
-                <li>Secure file storage in Firebase</li>
-                <li>Encrypted file transfers</li>
-                <li>Session management</li>
-                <li>Activity logging</li>
-            </ul>
-        </div>
-    </section>
+    <a class="top-link" href="#introduction">↑ Back to top</a>
 
-    <section id="user-management">
-        <h2>7. User Management</h2>
-        <div class="feature">
-            <h3>7.1 User Operations</h3>
-            <ul>
-                <li>User registration and authentication</li>
-                <li>Role assignment and management</li>
-                <li>User activity monitoring</li>
-                <li>User profile management</li>
-                <li>Password reset functionality</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="access-control">
-        <h2>8. Access Control</h2>
-        <div class="feature">
-            <h3>8.1 Access Features</h3>
-            <ul>
-                <li>Folder locking mechanism</li>
-                <li>Permission-based file access</li>
-                <li>Role-specific operations</li>
-                <li>Access request system</li>
-                <li>Access history tracking</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="audit-trail">
-        <h2>9. Audit Trail</h2>
-        <div class="feature">
-            <h3>9.1 Tracking Features</h3>
-            <ul>
-                <li>File access history</li>
-                <li>User activity logs</li>
-                <li>Folder modification tracking</li>
-                <li>Permission changes history</li>
-                <li>System event logging</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="outro">
-        <h2>10. Conclusion</h2>
-        <div class="feature">
-            <p>The KFC File Manager provides a comprehensive solution for secure file management within the organization. With its robust security features, intuitive interface, and powerful access controls, it ensures that sensitive documents are protected while remaining easily accessible to authorized personnel.</p>
-            <p>This documentation serves as a guide to understanding the system's capabilities and features. For any additional questions or support, please contact the system administrator or IT support team.</p>
-        </div>
-    </section>
-
-    <footer style="margin-top: 50px; padding: 20px; text-align: center; border-top: 1px solid #eee;">
-        <p>© 2025 KFC File Manager. All rights reserved.</p>
+    <footer>
+        <p>KFC File Manager — User Guide</p>
     </footer>
 </body>
-</html> 
+</html>
