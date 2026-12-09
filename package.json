@@ -41,7 +41,13 @@
   },
   "overrides": {
     "@grpc/grpc-js": "^1.14.7",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    },
+    "eslint": {
+      "cross-spawn": "^7.1.0"
+    }
   },
   "engines": {
     "node": ">=20"
