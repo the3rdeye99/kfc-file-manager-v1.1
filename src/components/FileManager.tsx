@@ -163,6 +163,11 @@ function FileManager() {
   }, [menuOpenPath]);
 
   const handleDelete = async (item: FileItem) => {
+    if (!isAdmin && !canDownload) {
+      toast.error('Viewers do not have permission to delete items');
+      return;
+    }
+
     if (!isAdmin && item.type === 'folder') {
       toast.error('Only admins can delete folders');
       return;
@@ -206,6 +211,11 @@ function FileManager() {
   };
 
   const handleRename = async (item: FileItem) => {
+    if (!isAdmin && !canDownload) {
+      toast.error('Viewers do not have permission to rename items');
+      return;
+    }
+
     const newName = window.prompt(`Enter new name for ${item.name}:`, item.name);
     if (!newName || newName === item.name) return;
 
@@ -1965,23 +1975,28 @@ function FileManager() {
                     )}
                   </>
                 )}
-                <button 
-                  onClick={() => { setMenuOpenPath(null); handleRename(item); }}
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ms-neutral-110)', textAlign: 'left' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'var(--ms-neutral-10)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'none'}
-                >
-                  <FiEdit2 style={{ width: 14, height: 14 }} /> Rename
-                </button>
-                <div style={{ height: 1, background: 'var(--ms-neutral-10)', margin: '4px 0' }} />
-                <button 
-                  onClick={() => { setMenuOpenPath(null); handleDelete(item); }}
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ms-red)', textAlign: 'left' }}
-                  onMouseEnter={e => e.currentTarget.style.background = '#fff1f1'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'none'}
-                >
-                  <FiTrash2 style={{ width: 14, height: 14 }} /> Delete
-                </button>
+                {/* Rename and Delete are not available to Viewers — view-only role */}
+                {canDownload && (
+                  <>
+                    <button
+                      onClick={() => { setMenuOpenPath(null); handleRename(item); }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ms-neutral-110)', textAlign: 'left' }}
+                      onMouseEnter={e => e.currentTarget.style.background = 'var(--ms-neutral-10)'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'none'}
+                    >
+                      <FiEdit2 style={{ width: 14, height: 14 }} /> Rename
+                    </button>
+                    <div style={{ height: 1, background: 'var(--ms-neutral-10)', margin: '4px 0' }} />
+                    <button
+                      onClick={() => { setMenuOpenPath(null); handleDelete(item); }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ms-red)', textAlign: 'left' }}
+                      onMouseEnter={e => e.currentTarget.style.background = '#fff1f1'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'none'}
+                    >
+                      <FiTrash2 style={{ width: 14, height: 14 }} /> Delete
+                    </button>
+                  </>
+                )}
               </>
             );
           })()}
